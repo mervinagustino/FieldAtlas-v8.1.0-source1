@@ -1,0 +1,84 @@
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+name: Dart
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Note: This workflow uses the latest stable version of the Dart SDK.
+      # You can specify other versions if desired, see documentation here:
+   name: Build Field Atlas Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: field-atlas-android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Analyze, test, and build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.2'
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies
+        working-directory: field_atlas_flutter
+        run: flutter pub get
+
+      - name: Static analysis
+        working-directory: field_atlas_flutter
+        run: flutter analyze
+
+      - name: Run tests
+        working-directory: field_atlas_flutter
+        run: flutter test
+
+      - name: Build release APK
+        working-directory: field_atlas_flutter
+        run: flutter build apk --release
+
+      - name: Write APK checksum
+        run: sha256sum field_atlas_flutter/build/app/outputs/flutter-apk/app-release.apk > field_atlas_flutter/build/app/outputs/flutter-apk/app-release.apk.sha256
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FieldAtlas-v8.1.0-android-apk
+          path: |
+            field_atlas_flutter/build/app/outputs/flutter-apk/app-release.apk
+            field_atlas_flutter/build/app/outputs/flutter-apk/app-release.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
