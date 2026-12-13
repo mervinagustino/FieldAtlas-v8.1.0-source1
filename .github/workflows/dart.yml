@@ -3,24 +3,7 @@
 # separate terms of service, privacy policy, and support
 # documentation.
 
-name: Dart
-
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      # Note: This workflow uses the latest stable version of the Dart SDK.
-      # You can specify other versions if desired, see documentation here:
-   name: Build Field Atlas Android APK
+name: Build Field Atlas Android APK
 
 on:
   workflow_dispatch:
