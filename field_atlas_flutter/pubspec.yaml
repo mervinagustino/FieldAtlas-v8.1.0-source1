@@ -1,0 +1,26 @@
+name: field_atlas_companion
+description: Android Bluetooth SPP companion for Field Atlas ESP32 scanners.
+publish_to: 'none'
+version: 8.1.0+810
+
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  bluetooth_serial_android: 1.1.2
+  shared_preferences: 2.5.6
+  share_plus: 13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 4.0.0
+
+dependency_overrides:
+  bluetooth_serial_android:
+    path: ../packages/bluetooth_serial_android
+
+flutter:
+  uses-material-design: true
